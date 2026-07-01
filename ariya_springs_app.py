@@ -1,5 +1,5 @@
 """
-Ariya Springs Pitch Generator – Land Republic
+Ariya Springs Pitch Generator - Land Republic
 Run: python3 ariya_springs_app.py
 Then open: http://localhost:5002
 
@@ -19,91 +19,73 @@ import io
 
 app = Flask(__name__)
 
-# ── Brand Colors (Ariya Springs: forest green + burnt orange + cream) ──
-FOREST    = colors.HexColor("#3D5A2E")
-DARK_GREEN= colors.HexColor("#2A3D1E")
-MID_GREEN = colors.HexColor("#5A7A40")
-ORANGE    = colors.HexColor("#D4651A")
-CREAM     = colors.HexColor("#FAF6EE")
-WHITE     = colors.Color(1, 1, 1)
-LIGHT_TAN = colors.HexColor("#F0E9D8")
+# Brand Colors
+FOREST      = colors.HexColor("#3D5A2E")
+DARK_GREEN  = colors.HexColor("#2A3D1E")
+MID_GREEN   = colors.HexColor("#5A7A40")
+ORANGE      = colors.HexColor("#D4651A")
+CREAM       = colors.HexColor("#FAF6EE")
+WHITE       = colors.Color(1, 1, 1)
 DARK_ORANGE = colors.HexColor("#A8470E")
 
 W, H = A4
 
 
-# ── GOAL PARAGRAPHS ──────────────────────────────────────────────────────────
+# ---- GOAL PARAGRAPHS --------------------------------------------------------
 GOAL_PARAGRAPHS = {
     "invest": (
-        "There is a particular kind of real estate investor who understands a simple truth that most people discover too late: "
-        "the best deals are never announced loudly. They are buried in the quiet before infrastructure arrives, before the road "
-        "gets paved with attention, before prices adjust to reality. Ido LGA was that quiet for a long time. It was the kind of "
-        "place that Lagos investors drove past on the expressway without stopping, because they had already decided it was 'too far.' "
-        "That perception was never based on data. It was based on habit. "
-        "The Lagos-Ibadan Standard Gauge Railway changed that permanently when it commissioned the Omi-Adio/Ido Station in 2021, "
-        "bringing Lagos commute time from this corridor to under two hours. Land prices around the station began adjusting within "
-        "months of commissioning. Then the airport upgrade was announced, the state began formalizing land allocations in Ido and Egbeda, "
-        "and the Oyo State government committed over N35 billion in real estate infrastructure investment across the wider metro over five years. "
-        "Ariya Springs sits at the intersection of all of these triggers. The entry price of N1.5M for a 300 SQM plot with Certificate of "
-        "Occupancy is not a developer's discount. It is a pre-appreciation price in a corridor that comparable markets, Mowe-Ofada after rail access, "
-        "Epe after the Expressway, Ibeju-Lekki before Dangote, have shown can yield 250 to 500 percent appreciation within five years of "
-        "trigger activation. Three of the five triggers at Ido are already active. The remaining two, the international airport opening and "
-        "the Smart City programme, are already funded and calendared. "
-        "The window is not hypothetical. It is measured in months, not years."
+        "The best land deals are not announced. They are quietly available in the period just before infrastructure "
+        "locks in value permanently. Ido LGA is in that period right now. The Lagos-Ibadan Standard Gauge Railway "
+        "commissioned the Omi-Adio/Ido Station in 2021. Land prices around the corridor began adjusting within months. "
+        "The Oyo State government has since committed over N35 billion in documented real estate infrastructure investment "
+        "across the metro. Ariya Springs sits at the intersection of five independent triggers, all active or funded. "
+        "Comparable corridors, Mowe-Ofada after rail access, Epe after the Expressway, Ibeju-Lekki before Dangote, "
+        "delivered between 200 and 800 percent appreciation within five years of trigger activation. "
+        "At N1.8M for 300 SQM with C of O title already secured, this is a pre-appreciation entry into a corridor "
+        "whose fundamentals have already changed. The price has not caught up yet. That gap is the investment."
     ),
     "diaspora": (
-        "If you live outside Nigeria and you are looking at home as an investment destination, you are dealing with a very specific kind of risk: "
-        "you cannot walk the land, you cannot monitor the title process in person, and you cannot personally verify developer credibility from London, "
-        "Houston, or Dubai. What you need is not a salesperson. You need a structured asset with institutional-grade documentation, a developer you can verify, "
-        "and a growth story that does not depend on hype. "
-        "Ariya Springs gives you all three. Land Republic Limited is CAC-registered in Nigeria (RC: 1866130), incorporated in Delaware, USA, "
-        "LASRERA-licensed in Lagos State, REDAN-registered, and SCUML/EFCC compliant. That is not a list of marketing badges. "
-        "That is a compliance stack that most Nigerian real estate developers do not have, and it exists specifically to protect buyers who cannot "
-        "walk into the office and demand answers face to face. "
-        "The title is Certificate of Occupancy, the gold-standard land title under Nigerian law, issued in your name with Deed of Assignment, "
-        "Allocation Letter, and full survey. "
-        "The investment thesis is simple: Ibadan is experiencing its largest infrastructure transformation since independence, land in Ido is still "
-        "priced as though none of it has happened, and the corridor has a documented 3.49 percent annual population growth rate feeding structural "
-        "housing demand. The asset you buy today in naira will not stay at today's naira price. It will grow. And because it is a physical asset "
-        "in a naira economy, it hedges you against the exact depreciation pressure you worry about from abroad."
+        "Investing in Nigeria from abroad means you cannot walk the land, verify the title in person, or hold a developer "
+        "accountable face to face. What you need is institutional credibility, not a promise. "
+        "Land Republic Limited is CAC-registered (RC: 1866130), incorporated in Delaware USA, LASRERA-licensed, "
+        "REDAN-registered, and SCUML/EFCC compliant. That compliance stack exists precisely for buyers like you. "
+        "The title is Certificate of Occupancy, issued in your name before sale, with full documentation package. "
+        "Ibadan is growing at 3.49 percent annually. Ido is still priced as though none of the infrastructure has arrived. "
+        "It has. The asset you buy today in naira will not stay at today's naira price, and because land is a physical "
+        "asset in a naira economy, it hedges you against the exact currency pressure you worry about from abroad."
     ),
     "portfolio": (
-        "A resilient investment portfolio, especially one built in a naira economy, needs assets that do three things simultaneously: "
-        "protect against inflation, appreciate in nominal value, and hold physical, transferable worth. Ariya Springs delivers all three. "
-        "Land is the one Nigerian asset class that has never permanently declined in naira terms. "
-        "But not all land is equal. The difference between land that sits still and land that multiplies is infrastructure convergence. "
-        "Ido LGA currently sits at the intersection of four documented infrastructure triggers: the operational Lagos-Ibadan Railway at Omi-Adio Station, "
-        "the Samuel Ladoke Akintola Airport upgrade from 100,000 to 1,000,000 passenger capacity, the Oyo State formal land allocation push in the Ido-Egbeda corridor, "
-        "and the Ibadan Smart City and Urban Renewal Programme with French investment (MEDEF, Paris) confirmed. "
-        "Comparable corridors: Mowe-Ofada in Ogun after rail and road access reached 200 to 350 percent appreciation over five years. "
-        "Ibeju-Lekki after the Dangote Refinery and new airport announcement reached 500 to 800 percent. Epe after the Expressway reached 400 to 600 percent. "
-        "Ido's target internal rate of return is 34 percent on a five-year hold, modeled conservatively against those comps. "
-        "At N1.5M entry with C of O title and no leverage required, the capital efficiency here is exceptional."
+        "A resilient portfolio in a naira economy needs assets that protect against inflation, appreciate in nominal value, "
+        "and hold physical transferable worth. Land is the one Nigerian asset class that has never permanently declined "
+        "in naira terms. But not all land compounds the same way. The difference is infrastructure convergence. "
+        "Ido LGA sits at the intersection of five documented triggers: the operational Lagos-Ibadan Railway, the Samuel "
+        "Ladoke Akintola Airport upgrade, the Oyo State formal land allocation push, confirmed Smart City investment, "
+        "and expanding road development into the Ido-Eruwa corridor. "
+        "Ariya Springs targets a 34 percent internal rate of return over five years, modeled conservatively against "
+        "comparable corridors that have already delivered 200 to 800 percent. At N1.8M entry with C of O title, "
+        "the capital efficiency is hard to match across any other asset class in the current environment."
     ),
     "firstland": (
-        "Owning land in Nigeria is one of the most psychologically loaded financial decisions a young professional can make, "
-        "because the Nigerian property market has historically been full of stories that end badly: omonile disputes, family land complications, "
-        "documents that do not hold up in court, developers that disappear. "
-        "Ariya Springs is designed for the buyer who wants their first land purchase to be the last time they have to worry about documentation. "
-        "You receive a Certificate of Occupancy in your name, a Deed of Assignment, an Allocation Letter, a Provisional Survey, and a Contract of Sale. "
-        "Land Republic is REDAN-registered, LASRERA-licensed in Lagos, and SCUML/EFCC compliant. The title is C of O, the most legally enforceable "
-        "title under the Land Use Act. "
-        "The entry point starts at N1.5 million for 300 SQM, with a 6-month interest-free payment plan requiring only N1M to start. "
-        "Ibadan is Nigeria's third-largest city with 4.1 million residents, and Ido LGA is its fastest-growing corridor, sitting 22km from Samuel Ladoke "
-        "Akintola Airport and 28km from Ibadan city centre. The land you buy now in a pre-appreciation corridor is the foundation of every other asset "
-        "you will ever build. Start with a clean title. Start with infrastructure behind you."
+        "Owning land in Nigeria is one of the most psychologically loaded decisions a young professional can make, "
+        "because the market is full of stories that end badly: omonile disputes, unverifiable documents, developers "
+        "who disappear. Ariya Springs is designed so that your first land purchase is the last time you worry about documentation. "
+        "Certificate of Occupancy, issued in your name. Deed of Assignment, Allocation Letter, Provisional Survey, "
+        "Contract of Sale. All delivered at purchase. Land Republic is REDAN-registered, LASRERA-licensed, and fully compliant. "
+        "Entry starts at N1.8M for 300 SQM with a 6-month interest-free plan. Ibadan has 4.1 million residents and is "
+        "growing. Ido is its fastest-rising corridor. The land you buy in a pre-appreciation zone is the foundation "
+        "of every other asset you will ever build. Start clean. Start documented."
     ),
     "rental": (
-        "Residential land in a growing corridor does not need to remain idle while it appreciates. "
-        "Ido LGA has the Polytechnic, Ibadan's campus sitting in proximity to the estate, generating consistent rental demand from academic staff "
-        "and students that runs independent of the broader property cycle. The Lagos-Ibadan Railway at Omi-Adio Station has created a new class of "
-        "commuter resident: Lagos-employed professionals who want to live in Ibadan's lower-cost environment and commute by rail. "
-        "Both pools represent rental demand that existed before Ariya Springs was planned. "
-        "For the investor who builds on their plot, Ido offers one of the few suburban Ibadan corridors where build-to-let makes sense right now: "
-        "low land acquisition cost, rising residential demand driven by urban migration and infrastructure upgrades, and a population growing at 3.49 percent "
-        "annually in a city where the housing deficit is structurally embedded. "
-        "The 300 SQM Starter plot at N1.5M and the 500 SQM Standard plot at N2.5M are both sized to accommodate single residential units "
-        "that can generate rental income within 18 to 24 months of build completion."
+        "Residential land in a growing corridor does not need to sit idle while it appreciates. "
+        "Ido LGA has The Polytechnic, Ibadan's campus nearby, generating consistent rental demand from academic staff "
+        "independent of the wider property cycle. The Lagos-Ibadan Railway at Omi-Adio Station has created a new class "
+        "of commuter resident: Lagos-employed professionals who want to live in Ibadan's lower-cost environment and "
+        "commute by rail. Both demand pools existed before Ariya Springs launched. "
+        "For the investor who builds on their plot, Ido offers one of the few suburban Ibadan corridors where "
+        "build-to-let makes real financial sense right now: low land acquisition cost, rising residential demand, "
+        "and a city growing at 3.49 percent annually into a housing deficit that is structurally embedded. "
+        "The 300 SQM plot at N1.8M and the 500 SQM plot at N3M are both sized to accommodate single residential "
+        "units that can generate rental income within 18 to 24 months of build completion."
     ),
 }
 
@@ -120,7 +102,8 @@ PROFILE_TAGS = {
     "diaspora": "Diaspora Investor",
 }
 
-# ── HTML FORM & PREVIEW ───────────────────────────────────────────────────────
+
+# ---- HTML FORM & PREVIEW ----------------------------------------------------
 HTML = """
 <!DOCTYPE html>
 <html lang="en">
@@ -132,21 +115,18 @@ HTML = """
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Segoe UI', Arial, sans-serif; background: #2A3D1E; color: #FAF6EE; min-height: 100vh; }
 
-  /* HERO */
   .hero { background: linear-gradient(135deg, #2A3D1E 0%, #3D5A2E 55%, #2A3D1E 100%); padding: 48px 32px 36px; text-align: center; border-bottom: 3px solid #D4651A; }
   .hero-badge { display: inline-block; background: #D4651A; color: #FAF6EE; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 6px 18px; border-radius: 2px; margin-bottom: 18px; }
   .hero h1 { font-family: Georgia, serif; font-size: 2.6rem; font-weight: 700; color: #FAF6EE; line-height: 1.15; margin-bottom: 10px; }
   .hero h1 span { color: #D4651A; }
   .hero p { font-size: 1rem; color: #B8CCA0; max-width: 560px; margin: 0 auto; line-height: 1.6; }
 
-  /* STATS */
   .stats-bar { display: flex; justify-content: center; background: #D4651A; }
   .stat { flex: 1; text-align: center; padding: 14px 10px; border-right: 1px solid rgba(42,61,30,0.25); color: #2A3D1E; }
   .stat:last-child { border-right: none; }
   .stat-num { font-size: 1.4rem; font-weight: 800; display: block; }
   .stat-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; opacity: 0.8; }
 
-  /* FORM */
   .form-wrap { max-width: 720px; margin: 40px auto; background: #3D5A2E; border-radius: 8px; padding: 40px 44px; box-shadow: 0 8px 40px rgba(0,0,0,0.5); border: 1px solid rgba(212,101,26,0.3); }
   .form-wrap h2 { font-family: Georgia, serif; font-size: 1.5rem; color: #D4651A; margin-bottom: 8px; }
   .form-wrap > p { color: #B8CCA0; font-size: 0.9rem; margin-bottom: 28px; line-height: 1.5; }
@@ -160,14 +140,12 @@ HTML = """
   .divider { border: none; border-top: 1px solid rgba(212,101,26,0.18); margin: 28px 0 20px; }
   .section-label { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: #D4651A; font-weight: 700; margin-bottom: 16px; }
 
-  /* BUTTONS */
   .btn-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
   .submit-btn { flex: 1; background: #D4651A; color: #FAF6EE; font-size: 0.95rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 16px; border: none; border-radius: 4px; cursor: pointer; transition: background 0.2s; }
   .submit-btn:hover { background: #A8470E; }
   .submit-btn.secondary { background: #5A7A40; color: #FAF6EE; }
   .submit-btn.secondary:hover { background: #3D5A2E; border: 1px solid #D4651A; }
 
-  /* PREVIEW CARD */
   .preview-wrap { max-width: 820px; margin: 0 auto 60px; padding: 0 16px; }
   .preview-heading { font-family: Georgia, serif; font-size: 1.25rem; color: #D4651A; margin: 32px 0 16px; text-align: center; }
   .pv-card { background: #fff; border-radius: 8px; overflow: hidden; border: 1px solid #ccc; }
@@ -183,18 +161,13 @@ HTML = """
   .pv-sec { padding: 28px 40px; border-bottom: 1px solid #e8e8e8; background: #fff; }
   .pv-sec.cream { background: #FAF6EE; }
   .pv-sec.dark { background: #2A3D1E; }
-  .pv-sec.orange-bg { background: #D4651A; }
   .pv-slbl { font-size: 8px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #D4651A; display: block; margin-bottom: 10px; }
   .pv-sec.dark .pv-slbl { color: #F0A060; }
-  .pv-sec.orange-bg .pv-slbl { color: rgba(42,61,30,0.65); }
   .pv-sec h3 { font-family: Georgia, serif; font-size: 18px; color: #2A3D1E; margin-bottom: 12px; line-height: 1.3; }
   .pv-sec.dark h3 { color: #fff; }
-  .pv-sec.orange-bg h3 { color: #2A3D1E; font-size: 22px; }
   .pv-sec p { font-size: 13px; color: #333; line-height: 1.8; }
   .pv-sec.dark p { color: rgba(255,255,255,0.72); }
-  .pv-sec.orange-bg p { color: rgba(42,61,30,0.78); }
 
-  /* IDO CONTEXT RIBBON */
   .ido-timeline { display: flex; flex-direction: column; gap: 0; margin-top: 14px; }
   .ido-event { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid #e0ddd4; }
   .ido-event:last-child { border-bottom: none; }
@@ -202,14 +175,12 @@ HTML = """
   .ido-desc { font-size: 12px; color: #333; line-height: 1.6; }
   .ido-desc strong { color: #2A3D1E; display: block; font-size: 13px; margin-bottom: 2px; }
 
-  /* PRICE COMPARISON TABLE */
   .loc-tbl { width: 100%; border-collapse: collapse; margin-top: 14px; }
   .loc-tbl td { padding: 9px 12px; font-size: 12px; border-bottom: 1px solid #e0e8d8; vertical-align: middle; }
   .loc-tbl td:first-child { font-weight: 700; color: #3D5A2E; background: #EDF4E0; width: 38%; }
   .loc-tbl td:last-child { color: #222; }
   .loc-tbl tr:nth-child(even) td:last-child { background: #FAF6EE; }
 
-  /* PLOT SIZE TABLE */
   .size-tbl { width: 100%; border-collapse: collapse; margin-top: 14px; }
   .size-tbl th { padding: 10px 8px; text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
   .size-tbl th.starter { background: #3D5A2E; color: #FAF6EE; }
@@ -223,16 +194,6 @@ HTML = """
   .size-tbl .sz-price.starter { color: #3D5A2E; background: #EDF4E0; }
   .size-tbl .sz-price.standard { color: #A8470E; background: #FDE8D8; }
 
-  /* PRICING TABLE */
-  .price-tbl { width: 100%; border-collapse: collapse; margin-top: 14px; }
-  .price-tbl th { background: #2A3D1E; color: #D4651A; font-size: 8.5px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 10px 8px; text-align: center; }
-  .price-tbl td { padding: 10px 8px; text-align: center; font-size: 12px; border-bottom: 1px solid rgba(61,90,46,0.3); }
-  .price-tbl tr:nth-child(odd) td { background: #3D5A2E; color: #FAF6EE; }
-  .price-tbl tr:nth-child(even) td { background: #5A7A40; color: #FAF6EE; }
-  .price-tbl td.cat { font-weight: 700; color: #fff; }
-  .price-tbl td.amt { font-weight: 700; color: #F0C07A; font-size: 14px; }
-
-  /* PAYMENT NOTE */
   .pay-note { margin-top: 12px; background: #1E2E14; border: 1px solid #3D5A2E; border-radius: 4px; }
   .pay-note-row { display: flex; border-bottom: 1px solid rgba(212,101,26,0.2); }
   .pay-note-row:last-child { border-bottom: none; }
@@ -241,24 +202,12 @@ HTML = """
   .pay-lbl { font-size: 8px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #D4651A; display: block; margin-bottom: 4px; }
   .pay-val { font-size: 12px; color: #FAF6EE; line-height: 1.5; }
 
-  /* WHY IT WORKS */
   .why-items { margin-top: 14px; }
   .why-item { display: flex; gap: 14px; margin-bottom: 10px; background: #FAF6EE; border-bottom: 1px solid #dde8d0; padding: 14px; }
   .why-num { font-family: Georgia, serif; font-size: 28px; font-weight: 700; color: #D4651A; min-width: 40px; line-height: 1; }
   .why-content h4 { font-size: 13px; font-weight: 700; color: #2A3D1E; margin-bottom: 6px; }
   .why-content p { font-size: 12px; color: #444; line-height: 1.6; }
 
-  /* RISK TABLE */
-  .risk-tbl { width: 100%; border-collapse: collapse; margin-top: 14px; }
-  .risk-tbl th { background: #2A3D1E; color: #D4651A; font-size: 8.5px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 9px 10px; text-align: left; }
-  .risk-tbl td { padding: 9px 10px; font-size: 12px; border-bottom: 1px solid #dde8d0; color: #333; }
-  .risk-tbl td:first-child { font-weight: 700; color: #2A3D1E; }
-  .risk-badge { display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 2px 8px; border-radius: 2px; }
-  .risk-badge.low { background: #D4651A; color: #fff; }
-  .risk-badge.med { background: #3D5A2E; color: #FAF6EE; }
-  .risk-badge.vlow { background: #5A7A40; color: #fff; }
-
-  /* CORRIDOR COMPARISON */
   .comp-tbl { width: 100%; border-collapse: collapse; margin-top: 14px; }
   .comp-tbl th { background: #2A3D1E; color: #D4651A; font-size: 8.5px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 9px 10px; text-align: left; }
   .comp-tbl td { padding: 9px 10px; font-size: 12px; border-bottom: 1px solid #dde8d0; color: #333; }
@@ -267,7 +216,6 @@ HTML = """
   .comp-tbl tr:nth-child(even) td { background: #FAF6EE; }
   .comp-tbl tr:nth-child(even) td.ido { background: #EDF4E0; }
 
-  /* CTA */
   .cta-block { background: #3D5A2E; border-top: 3px solid #D4651A; padding: 32px 40px; }
   .cta-block .pv-slbl { color: #F0A060; }
   .cta-block h3 { font-family: Georgia, serif; font-size: 22px; color: #D4651A; margin-bottom: 10px; line-height: 1.3; }
@@ -300,7 +248,7 @@ HTML = """
 </div>
 
 <div class="stats-bar">
-  <div class="stat"><span class="stat-num">N1.5M</span><span class="stat-label">Entry Price (300 SQM)</span></div>
+  <div class="stat"><span class="stat-num">N1.8M</span><span class="stat-label">Entry Price (300 SQM)</span></div>
   <div class="stat"><span class="stat-num">34%</span><span class="stat-label">Target IRR (5-Year)</span></div>
   <div class="stat"><span class="stat-num">C of O</span><span class="stat-label">Title Security</span></div>
   <div class="stat"><span class="stat-num">3.49%</span><span class="stat-label">Ibadan Annual Growth</span></div>
@@ -364,8 +312,8 @@ HTML = """
         <label>Plot Size Interest</label>
         <select name="plotsize">
           <option value="all">Show Both Sizes</option>
-          <option value="starter">Starter Only (300 SQM – N1.5M)</option>
-          <option value="standard">Standard Only (500 SQM – N2.5M)</option>
+          <option value="starter">Starter Only (300 SQM - N1.8M)</option>
+          <option value="standard">Standard Only (500 SQM - N3M)</option>
         </select>
       </div>
     </div>
@@ -424,7 +372,7 @@ HTML = """
 
     <!-- STATS BAR -->
     <div class="pv-stats">
-      <div class="pv-stat"><span class="pv-stat-n">N1.5M</span><span class="pv-stat-l">Entry (300 SQM)</span></div>
+      <div class="pv-stat"><span class="pv-stat-n">N1.8M</span><span class="pv-stat-l">Entry (300 SQM)</span></div>
       <div class="pv-stat"><span class="pv-stat-n">34%</span><span class="pv-stat-l">Target IRR 5yr</span></div>
       <div class="pv-stat"><span class="pv-stat-n">C of O</span><span class="pv-stat-l">Title Security</span></div>
       <div class="pv-stat"><span class="pv-stat-n">3.49%</span><span class="pv-stat-l">Ibadan Growth p.a.</span></div>
@@ -441,31 +389,31 @@ HTML = """
     <!-- IDO CORRIDOR STORY -->
     <div class="pv-sec">
       <span class="pv-slbl">{{ full_title }}, Here Is What Changed in Ido</span>
-      <h3>Ido Was Not Overlooked. It Was Early.</h3>
-      <p>For most of the 2000s and early 2010s, Ido was the kind of location that experienced real estate investors
-      filed under "noted, not now." Land sold for well under N500,000 per plot. The perception was distance.
-      The reality was timing. What kept Ido at low prices was not a lack of fundamentals, it was a lack of
-      infrastructure to unlock them. That infrastructure has now arrived in layers, and each layer has moved land prices upward.</p>
+      <h3>Ido Was Not Overlooked, It Was Early.</h3>
+      <p>For most of the 2000s and early 2010s, Ido was filed under "noted, not now." Land sold quietly
+      below N500,000 per plot. What kept prices low was not a lack of fundamentals. It was infrastructure
+      that had not arrived yet. That infrastructure has now come in layers, and each layer has moved prices
+      upward. Here is the documented sequence.</p>
       <div class="ido-timeline">
         <div class="ido-event">
           <span class="ido-year">2019</span>
-          <div class="ido-desc"><strong>The Quiet Before</strong>Plots in Ido were selling at N300,000 to N600,000 for structured estates. The corridor was active with farming and scattered residential but no formal estate ecosystem.</div>
+          <div class="ido-desc"><strong>The Quiet Before</strong>Plots in the Ido corridor selling below N500K to N800K in scattered estates. No formal developer ecosystem. Most investors were still looking at Bodija, Akobo, and Oluyole as their Ibadan plays.</div>
         </div>
         <div class="ido-event">
           <span class="ido-year">2021</span>
-          <div class="ido-desc"><strong>The Railway Activates</strong>President Buhari commissioned the Lagos-Ibadan Standard Gauge Railway on June 10, 2021. The line stops at Samuel Ladoke Akintola Station in Omi-Adio, 8km from the Ariya Springs site. Lagos-Ibadan commute time dropped to under two hours. Prices around the station corridor began moving within months.</div>
+          <div class="ido-desc"><strong>The Railway Activates</strong>President Buhari commissioned the Lagos-Ibadan Standard Gauge Railway in June 2021. The line stops at Samuel Ladoke Akintola Station in Omi-Adio, 8km from the Ariya Springs site. Lagos-Ibadan commute dropped to under two hours. Land prices around the station corridor began adjusting immediately.</div>
         </div>
         <div class="ido-event">
           <span class="ido-year">2023</span>
-          <div class="ido-desc"><strong>Developer Attention Arrives</strong>Formal estates begin launching in the Ido-Omi-Adio corridor as developers respond to railway-led price signals. Entry prices for C of O plots begin moving from below N1M toward N1.5M range. Ibadan-wide land prices in comparable peri-urban zones double within 3 years per NaijaEstate field surveys.</div>
+          <div class="ido-desc"><strong>Developers Begin Moving In</strong>Formal estate launches multiply in the Ido-Omi-Adio corridor as developers respond to railway-led price signals. C of O plot prices move toward N1M and beyond. Comparable Ibadan peri-urban zones doubled in under three years per field market data.</div>
         </div>
         <div class="ido-event">
           <span class="ido-year">2025</span>
-          <div class="ido-desc"><strong>State Formalises Ido Land</strong>Oyo State records notable uptick in documented land allocations in Ido and Egbeda corridors. Government emphasis on transparent title and formal allocation reduces omonile risk. Ariya Springs launches with C of O title secured before sale.</div>
+          <div class="ido-desc"><strong>State Formalises Ido Land</strong>Oyo State records a notable uptick in documented land allocations across Ido and Egbeda corridors. Formal title activity increases. Government emphasis on structured land allocation reduces omonile risk across the LGA.</div>
         </div>
         <div class="ido-event">
           <span class="ido-year">2026</span>
-          <div class="ido-desc"><strong>Airport Upgrade Targets International Status</strong>Samuel Ladoke Akintola Airport international terminal targets June 2026 opening. Runway extended from 2,400m to 3,000m. Passenger capacity scaling from 100,000 to 1,000,000 annually. First Hajj flight from Ibadan in 2026. Airport is 22km from site.</div>
+          <div class="ido-desc"><strong>Land Is Expanding and Development Is Following</strong>Road construction extends deeper into the Ido-Eruwa corridor. Multiple developers are now actively acquiring and building estates throughout the Ido belt. The corridor that was invisible on investors' maps three years ago now has active competition for available land. Entry pricing is adjusting accordingly.</div>
         </div>
       </div>
     </div>
@@ -475,13 +423,13 @@ HTML = """
       <span class="pv-slbl">{{ full_title }}, Here Is the Location Picture</span>
       <h3>Ido, Ibadan: What the Data Shows</h3>
       <table class="loc-tbl">
-        <tr><td>Full Address</td><td>Ido LGA, along the Omi-Adio–Ido corridor, Ibadan, Oyo State</td></tr>
-        <tr><td>Distance to Airport</td><td>Approx. 22km from Samuel Ladoke Akintola Airport (upgrading to international)</td></tr>
+        <tr><td>Full Address</td><td>Ido LGA, along the Omi-Adio-Ido corridor, Ibadan, Oyo State</td></tr>
+        <tr><td>Distance to Airport</td><td>Approx. 22km from Samuel Ladoke Akintola Airport</td></tr>
         <tr><td>Distance to City Centre</td><td>28km from Ibadan central business district</td></tr>
-        <tr><td>Railway Access</td><td>8km to Omi-Adio Station (Lagos-Ibadan Standard Gauge – operational since 2021)</td></tr>
+        <tr><td>Railway Access</td><td>8km to Omi-Adio Station (Lagos-Ibadan SGR, operational since 2021)</td></tr>
         <tr><td>Road Access</td><td>Omi-Adio Road, Lagos-Ibadan Expressway, Akala Expressway</td></tr>
-        <tr><td>Nearby Institutions</td><td>The Polytechnic, Ibadan Ido Campus (rental demand driver)</td></tr>
-        <tr><td>LGA Land Area</td><td>1,017 km² – largest underdeveloped peri-urban LGA in Ibadan metro</td></tr>
+        <tr><td>Nearby Institutions</td><td>The Polytechnic, Ibadan Ido Campus (consistent rental demand driver)</td></tr>
+        <tr><td>LGA Land Area</td><td>1,017 km2 - largest underdeveloped peri-urban LGA in Ibadan metro</td></tr>
         <tr><td>Land Suited for Development</td><td>65%+ (derived savanna soil, excellent for construction)</td></tr>
         <tr><td>Ibadan Population (2025 est.)</td><td>4.14 million (3.49% annual growth, UN World Urbanisation Prospects)</td></tr>
         <tr><td>Oyo State RE Investment (5yr)</td><td>N35 billion documented</td></tr>
@@ -489,9 +437,9 @@ HTML = """
     </div>
 
     <!-- PLOT SIZES -->
-    <div class="pv-sec">
-      <span class="pv-slbl">{{ full_title }}, Here Is What Each Plot Looks Like</span>
-      <h3>Plot Options at Ariya Springs</h3>
+    <div class="pv-sec dark">
+      <span class="pv-slbl">{{ full_title }}, Here Are the Plot Options</span>
+      <h3>Your Entry Points at Ariya Springs</h3>
       <table class="size-tbl">
         <thead>
           <tr>
@@ -501,16 +449,16 @@ HTML = """
         </thead>
         <tbody>
           <tr>
-            {% if show_starter %}<td class="sz-dim starter">300 SQM<br><small>32ft × 100ft</small></td>{% endif %}
-            {% if show_standard %}<td class="sz-dim standard">500 SQM<br><small>50ft × 100ft</small></td>{% endif %}
+            {% if show_starter %}<td class="sz-dim starter">300 SQM<br><small>32ft x 100ft</small></td>{% endif %}
+            {% if show_standard %}<td class="sz-dim standard">500 SQM<br><small>50ft x 100ft</small></td>{% endif %}
           </tr>
           <tr>
             {% if show_starter %}<td class="sz-use">Residential build, short-let unit, duplex, buy and hold</td>{% endif %}
             {% if show_standard %}<td class="sz-use">Larger residential build, compound home, or estate sub-division</td>{% endif %}
           </tr>
           <tr>
-            {% if show_starter %}<td class="sz-price starter">N1,500,000</td>{% endif %}
-            {% if show_standard %}<td class="sz-price standard">N2,500,000</td>{% endif %}
+            {% if show_starter %}<td class="sz-price starter">N1,800,000</td>{% endif %}
+            {% if show_standard %}<td class="sz-price standard">N3,000,000</td>{% endif %}
           </tr>
         </tbody>
       </table>
@@ -533,11 +481,11 @@ HTML = """
       <span class="pv-slbl">{{ full_title }}, Here Is the Investment Logic at a Glance</span>
       <h3>Five Reasons the Ariya Springs Thesis Holds</h3>
       <div class="why-items">
-        <div class="why-item"><div class="why-num">01</div><div class="why-content"><h4>Multiple Infrastructure Triggers, Not a Single-Event Bet</h4><p>Railway (operational), Airport upgrade (in progress), Omi-Adio Road corridor, Formal land allocation push, Smart City programme. Five independent triggers are compressing at the same time in one corridor.</p></div></div>
-        <div class="why-item"><div class="why-num">02</div><div class="why-content"><h4>C of O Title on Entry, Not as a Promise</h4><p>Certificate of Occupancy is issued before sale. You are not waiting for a title to come through. You are buying a fully documented asset from day one.</p></div></div>
-        <div class="why-item"><div class="why-num">03</div><div class="why-content"><h4>The Lowest Entry Price Among Major Comparable Corridors</h4><p>N1.5M for 300 SQM in Ido vs N40M+ in Bodija, N80M+ in Gwarinpa, N200M+ in Lekki. Ido offers the largest documented discount to a Nigerian metro with clear title. That gap is closing.</p></div></div>
-        <div class="why-item"><div class="why-num">04</div><div class="why-content"><h4>Structural Housing Demand, Not Speculative</h4><p>Nigeria's housing deficit exceeds 28 million units. 700,000 new homes are needed annually. Ibadan is growing at 3.49% per year. Formal residential estates with C of O in Ido are genuinely scarce relative to documented demand.</p></div></div>
-        <div class="why-item"><div class="why-num">05</div><div class="why-content"><h4>Developer Track Record and Full Compliance</h4><p>Land Republic is CAC-registered (RC: 1866130), Delaware-incorporated, LASRERA-licensed, REDAN-registered, and SCUML/EFCC compliant. This is not a startup developer operating on trust. It is a documented compliance stack.</p></div></div>
+        <div class="why-item"><div class="why-num">01</div><div class="why-content"><h4>Multiple Infrastructure Triggers, Not a Single-Event Bet</h4><p>Railway (operational), Omi-Adio Road corridor, Formal land allocation push, Smart City programme, and expanding road development into Ido-Eruwa. Five independent triggers compressing simultaneously in one corridor.</p></div></div>
+        <div class="why-item"><div class="why-num">02</div><div class="why-content"><h4>C of O Title on Entry, Not as a Promise</h4><p>Certificate of Occupancy is already secured before sale. You are not waiting for a title to process after payment. You are buying a fully documented asset from day one.</p></div></div>
+        <div class="why-item"><div class="why-num">03</div><div class="why-content"><h4>Largest Documented Discount to a Major Nigerian Metro</h4><p>N1.8M for 300 SQM in Ido against N40M+ in Bodija, N80M+ in Gwarinpa, N200M+ in Lekki. Ido represents the largest price gap to a major Nigerian metro that still carries clear title. That gap is closing.</p></div></div>
+        <div class="why-item"><div class="why-num">04</div><div class="why-content"><h4>Structural Housing Demand, Not Speculative Traffic</h4><p>Nigeria's housing deficit exceeds 28 million units. Ibadan is growing at 3.49% annually. Formal C of O estates in Ido are genuinely scarce relative to the documented demand feeding into this corridor.</p></div></div>
+        <div class="why-item"><div class="why-num">05</div><div class="why-content"><h4>Verified Developer, Full Compliance Stack</h4><p>CAC-registered (RC: 1866130), Delaware-incorporated, LASRERA-licensed, REDAN-registered, SCUML/EFCC compliant. Institutional credentialing, not social media trust.</p></div></div>
       </div>
     </div>
 
@@ -545,31 +493,13 @@ HTML = """
     <div class="pv-sec dark">
       <span class="pv-slbl">{{ full_title }}, Here Is How Comparable Corridors Have Performed</span>
       <h3>What Happens When Infrastructure Arrives</h3>
-      <table class="comp-tbl" style="margin-top:14px;">
+      <table class="comp-tbl">
         <thead><tr><th>Corridor</th><th>Trigger Event</th><th>5-Year Appreciation</th></tr></thead>
         <tbody>
-          <tr><td>Epe, Lagos</td><td>Lekki-Epe Expressway</td><td>400 – 600%</td></tr>
-          <tr><td>Ibeju-Lekki</td><td>Dangote Refinery + Airport</td><td>500 – 800%</td></tr>
-          <tr><td>Mowe-Ofada, Ogun</td><td>Lagos Rail + Road Access</td><td>200 – 350%</td></tr>
-          <tr><td class="ido">Ido, Ibadan</td><td class="ido">Railway + Airport (projected)</td><td class="ido">250 – 500% (est.)</td></tr>
-        </tbody>
-      </table>
-      <p style="margin-top:14px; font-size:11px; color:rgba(255,255,255,0.45);">Source: Land Republic product paper. Indicative projections based on comparable peri-urban corridor performance, adjusted for Ibadan lower base and documented infrastructure spend. Not guaranteed returns.</p>
-    </div>
-
-    <!-- RISK TABLE -->
-    <div class="pv-sec cream">
-      <span class="pv-slbl">{{ full_title }}, Here Are the Risks and the Mitigants</span>
-      <h3>An Honest Risk Assessment</h3>
-      <table class="risk-tbl">
-        <thead><tr><th>Risk Factor</th><th>Level</th><th>Mitigant</th></tr></thead>
-        <tbody>
-          <tr><td>Naira Depreciation</td><td><span class="risk-badge med">Medium</span></td><td>Naira asset in naira economy. Nominal land appreciation in infrastructure corridors historically outpaces FX movement.</td></tr>
-          <tr><td>Liquidity</td><td><span class="risk-badge med">Medium</span></td><td>Resale window 3-12 months. This is a 3-7 year hold. Do not enter if you need capital within 12 months.</td></tr>
-          <tr><td>Infrastructure Delay</td><td><span class="risk-badge med">Medium</span></td><td>Railway is already active. Airport upgrade is federal-funded. Appreciation thesis has five independent triggers, not one.</td></tr>
-          <tr><td>Policy / Government</td><td><span class="risk-badge low">Low</span></td><td>C of O survives gubernatorial transitions. Railway and airport are federal infrastructure. Land Republic holds full compliance stack.</td></tr>
-          <tr><td>Oversupply</td><td><span class="risk-badge low">Low</span></td><td>Formal C of O estates in Ido remain genuinely scarce. 28M-unit national deficit is structural. Supply cannot outrun demand here in a 3-7 year window.</td></tr>
-          <tr><td>Title / Documentation</td><td><span class="risk-badge vlow">Very Low</span></td><td>C of O issued before sale. Full documentation package at purchase. REDAN-registered, SCUML-compliant developer. No documentation gaps.</td></tr>
+          <tr><td>Epe, Lagos</td><td>Lekki-Epe Expressway</td><td>400 to 600%</td></tr>
+          <tr><td>Ibeju-Lekki</td><td>Dangote Refinery + Airport</td><td>500 to 800%</td></tr>
+          <tr><td>Mowe-Ofada, Ogun</td><td>Lagos Rail + Road Access</td><td>200 to 350%</td></tr>
+          <tr><td class="ido">Ido, Ibadan (Projected)</td><td class="ido">Railway + Expanding Development</td><td class="ido">250 to 500% (est.)</td></tr>
         </tbody>
       </table>
     </div>
@@ -577,8 +507,8 @@ HTML = """
     <!-- CTA -->
     <div class="cta-block">
       <span class="pv-slbl">{{ full_title }}, Here Is the Next Step</span>
-      <h3>The Window Is Open. The Infrastructure Is Already Moving.</h3>
-      <p>Ariya means celebration. The best celebrations are planned in advance. Entry pricing at this level in a documented infrastructure corridor will not hold indefinitely. Allocation is limited. Reach out directly to reserve your plot or schedule a site inspection.</p>
+      <h3>Ariya Means Celebration. The Best Celebrations Are Planned.</h3>
+      <p>Entry pricing at this level in a documented infrastructure corridor will not hold indefinitely. Allocation is limited. Reach out to your consultant to reserve your plot or schedule a site inspection.</p>
       <div class="cta-contacts">
         <div class="cta-ci"><span class="cta-ci-l">Consultant</span><span class="cta-ci-v">{{ agent_name }}</span></div>
         <div class="cta-ci"><span class="cta-ci-l">Phone</span><span class="cta-ci-v">{{ agent_phone }}</span></div>
@@ -598,14 +528,14 @@ HTML = """
 </html>
 """
 
-# ── PDF BUILD FUNCTIONS ───────────────────────────────────────────────────────
+
+# ---- PDF BUILD FUNCTIONS -----------------------------------------------------
 
 def build_styles():
     return {
         "badge": ParagraphStyle("badge", fontName="Helvetica-Bold", fontSize=7.5,
             textColor=WHITE, backColor=ORANGE, alignment=TA_CENTER,
-            spaceAfter=6, leading=12, leftIndent=0, rightIndent=0,
-            borderPadding=(3, 8, 3, 8)),
+            spaceAfter=6, leading=12, borderPadding=(3, 8, 3, 8)),
         "h1": ParagraphStyle("h1", fontName="Times-Bold", fontSize=22,
             textColor=WHITE, alignment=TA_CENTER, spaceAfter=8, leading=28),
         "h1_sub": ParagraphStyle("h1_sub", fontName="Helvetica", fontSize=10,
@@ -622,7 +552,7 @@ def build_styles():
             textColor=colors.HexColor("#D8E8CC"), alignment=TA_JUSTIFY, spaceAfter=6, leading=15),
         "small": ParagraphStyle("small", fontName="Helvetica", fontSize=8,
             textColor=colors.HexColor("#555555"), alignment=TA_LEFT, leading=12),
-        "small_dark": ParagraphStyle("small", fontName="Helvetica", fontSize=8,
+        "small_dark": ParagraphStyle("small_dark", fontName="Helvetica", fontSize=8,
             textColor=colors.HexColor("#99BB88"), alignment=TA_LEFT, leading=12),
         "cta_h": ParagraphStyle("cta_h", fontName="Times-Bold", fontSize=16,
             textColor=ORANGE, alignment=TA_CENTER, spaceAfter=8, leading=22),
@@ -638,8 +568,6 @@ def build_styles():
             textColor=FOREST, leading=12),
         "tbl_body": ParagraphStyle("tbl_body", fontName="Helvetica", fontSize=8.5,
             textColor=colors.HexColor("#222222"), leading=13),
-        "risk_body": ParagraphStyle("risk_body", fontName="Helvetica", fontSize=8.5,
-            textColor=colors.HexColor("#333333"), leading=13),
     }
 
 
@@ -659,31 +587,31 @@ def _wrap(elems, bg, top_rule=None):
 
 
 def make_hero(styles, title, first_name, occupation, goal_label):
-    elems = []
     inner = []
-    inner.append(Paragraph("LAND REPUBLIC · ARIYA SPRINGS · IDO, IBADAN", styles["badge"]))
+    inner.append(Paragraph("LAND REPUBLIC  |  ARIYA SPRINGS  |  IDO, IBADAN", styles["badge"]))
     inner.append(Spacer(1, 6))
     inner.append(Paragraph(f"{title} {first_name},<br/>Ibadan's Next Frontier Is Already Funded.", styles["h1"]))
     inner.append(Spacer(1, 4))
     inner.append(Paragraph(
-        f"Ariya Springs, Ido, Ibadan, is for someone like you — a {occupation} whose primary focus is to {goal_label.lower()}.",
+        f"Ariya Springs, Ido, Ibadan, is for someone like you, a {occupation} whose primary focus is to {goal_label.lower()}.",
         styles["h1_sub"]
     ))
-    elems.append(_wrap(inner, DARK_GREEN, ORANGE))
-    return elems
+    return [_wrap(inner, DARK_GREEN, ORANGE)]
 
 
 def make_stats_bar(styles):
     stats = [
-        ("N1.5M", "Entry (300 SQM)"),
+        ("N1.8M", "Entry (300 SQM)"),
         ("34%",   "Target IRR 5yr"),
         ("C of O","Title Security"),
         ("3.49%", "Ibadan Growth p.a."),
-        ("28M+",  "Nigeria Housing Deficit"),
+        ("28M+",  "Housing Deficit"),
     ]
     tbl_data = [[
-        Paragraph(f'<font size="16"><b>{v}</b></font><br/><font size="7">{l}</font>', ParagraphStyle(
-            "stat", fontName="Helvetica", textColor=DARK_GREEN, alignment=TA_CENTER, leading=18))
+        Paragraph(
+            f'<font size="16"><b>{v}</b></font><br/><font size="7">{l}</font>',
+            ParagraphStyle("stat", fontName="Helvetica", textColor=DARK_GREEN, alignment=TA_CENTER, leading=18)
+        )
         for v, l in stats
     ]]
     col_w = (W - 50 * mm) / len(stats)
@@ -692,46 +620,52 @@ def make_stats_bar(styles):
         ("BACKGROUND", (0, 0), (-1, -1), ORANGE),
         ("TOPPADDING", (0, 0), (-1, -1), 9),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 9),
-        ("LINEBEFORE", (1, 0), (-1, -1), 0.5, colors.HexColor("#2A3D1E")),
+        ("LINEBEFORE", (1, 0), (-1, -1), 0.5, DARK_GREEN),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
     ]))
     return [tbl]
 
 
 def make_investment_brief(styles, title, first_name, goal, goal_label, profile):
-    elems = []
     inner = []
     inner.append(Paragraph(f"{title} {first_name}, Here Is Why This Is the Right Moment", styles["section_label"]))
     inner.append(Paragraph("The Case for Ariya Springs", styles["h2"]))
     inner.append(Paragraph(GOAL_PARAGRAPHS.get(goal, GOAL_PARAGRAPHS["invest"]), styles["body"]))
-    elems.append(_wrap(inner, CREAM))
-    return elems
+    return [_wrap(inner, CREAM)]
 
 
 def make_ido_story(styles, title, first_name):
-    elems = []
     inner = []
     inner.append(Paragraph(f"{title} {first_name}, Here Is What Changed in Ido", styles["section_label"]))
-    inner.append(Paragraph("Ido Was Not Overlooked. It Was Early.", styles["h2"]))
+    inner.append(Paragraph("Ido Was Not Overlooked, It Was Early.", styles["h2"]))
     inner.append(Paragraph(
-        "For most of the 2000s and early 2010s, Ido was filed under \"noted, not now\" by most real estate investors. "
-        "Land sold for well under N500,000 per plot. The perception was distance. The reality was timing. "
-        "What kept Ido at low prices was not a lack of fundamentals. It was a lack of infrastructure to unlock them. "
-        "That infrastructure has now arrived in layers, and each layer has moved prices upward.",
+        "For most of the 2000s and early 2010s, Ido was filed under noted, not now. Land sold quietly below N500,000 per plot. "
+        "What kept prices low was not a lack of fundamentals. It was infrastructure that had not arrived yet. "
+        "That infrastructure has now come in layers, and each layer has moved prices upward.",
         styles["body"]
     ))
     inner.append(Spacer(1, 8))
 
     timeline = [
-        ["YEAR", "EVENT", "IMPACT ON IDO LAND"],
-        ["2019", "Pre-Infrastructure Era", "Plots below N500K–N800K in scattered estates. No formal corridor activity."],
-        ["2021", "Lagos–Ibadan SGR Commissioned", "Omi-Adio/Ido Station opens. Lagos commute drops to under 2 hrs. Station-area prices begin moving immediately."],
-        ["2023", "Developer Influx Begins", "Formal estate launches multiply in the Ido-Omi-Adio corridor. C of O plot prices trend toward N1M–N1.5M range. Comparable Ibadan peri-urban zones double in 3 years (NaijaEstate field data)."],
-        ["2025", "State Formalises Land in Ido", "Oyo State records notable uptick in documented land allocations across Ido and Egbeda. Omonile risk structurally reduced."],
-        ["2026", "Airport Upgrade Targets International", "Samuel Ladoke Akintola Airport runway extended. Capacity from 100K to 1M passengers/yr. First Hajj flight from Ibadan. Site is 22km from airport."],
+        ["YEAR", "EVENT", "WHAT IT MEANT FOR IDO LAND"],
+        ["2019",
+         "The Quiet Before",
+         "Plots selling below N500K to N800K in scattered estates. No formal developer ecosystem. Ido was invisible on most investors' maps."],
+        ["2021",
+         "The Railway Activates",
+         "Lagos-Ibadan SGR commissioned. Omi-Adio Station opens 8km from site. Lagos commute drops to under 2 hours. Station-area prices begin moving immediately."],
+        ["2023",
+         "Developers Begin Moving In",
+         "Formal estate launches multiply in the Ido-Omi-Adio corridor. C of O plot prices move toward N1M and beyond. Comparable Ibadan peri-urban zones doubled in under three years."],
+        ["2025",
+         "State Formalises Ido Land",
+         "Oyo State records notable uptick in documented land allocations across Ido and Egbeda. Formal title activity increases. Omonile risk structurally reduced."],
+        ["2026",
+         "Land Expanding, Development Following",
+         "Road construction extends deeper into the Ido-Eruwa corridor. Multiple developers actively building estates throughout the Ido belt. Entry pricing adjusting as competition for available land increases."],
     ]
 
-    col_w = [(W - 50 * mm) * r for r in [0.1, 0.28, 0.62]]
+    col_w = [(W - 50 * mm) * r for r in [0.1, 0.25, 0.65]]
     tbl = Table(timeline, colWidths=col_w)
     tbl.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, 0), DARK_GREEN),
@@ -745,6 +679,8 @@ def make_ido_story(styles, title, first_name):
         ("TEXTCOLOR", (0, 1), (0, -1), ORANGE),
         ("FONTNAME", (0, 1), (0, -1), "Helvetica-Bold"),
         ("FONTSIZE", (0, 1), (0, -1), 9),
+        ("FONTNAME", (1, 1), (1, -1), "Helvetica-Bold"),
+        ("TEXTCOLOR", (1, 1), (1, -1), DARK_GREEN),
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
         ("TOPPADDING", (0, 0), (-1, -1), 7),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 7),
@@ -753,27 +689,25 @@ def make_ido_story(styles, title, first_name):
         ("GRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#C8DDB8")),
     ]))
     inner.append(tbl)
-    elems.append(_wrap(inner, WHITE))
-    return elems
+    return [_wrap(inner, WHITE)]
 
 
 def make_location_section(styles, title, first_name):
-    elems = []
     inner = []
     inner.append(Paragraph(f"{title} {first_name}, Here Is the Location Picture", styles["section_label"]))
     inner.append(Paragraph("Ido, Ibadan: What the Data Shows", styles["h2"]))
 
     data = [
         ["PARAMETER", "DETAIL"],
-        ["Full Address", "Ido LGA, Omi-Adio–Ido corridor, Ibadan, Oyo State, Nigeria"],
-        ["Distance to Airport", "22km from Samuel Ladoke Akintola Airport (upgrading to international 2026)"],
+        ["Full Address", "Ido LGA, Omi-Adio-Ido corridor, Ibadan, Oyo State, Nigeria"],
+        ["Distance to Airport", "22km from Samuel Ladoke Akintola Airport"],
         ["Distance to City Centre", "28km from Ibadan central business district"],
-        ["Railway Access", "8km to Omi-Adio Station – Lagos-Ibadan SGR (operational June 2021)"],
+        ["Railway Access", "8km to Omi-Adio Station, Lagos-Ibadan SGR (operational June 2021)"],
         ["Road Access", "Omi-Adio Road, Lagos-Ibadan Expressway, Akala Expressway"],
         ["Nearby Institutions", "The Polytechnic, Ibadan Ido Campus (consistent rental demand driver)"],
-        ["LGA Land Area", "1,017 km² — largest underdeveloped peri-urban LGA in Ibadan metro"],
+        ["LGA Land Area", "1,017 km2, largest underdeveloped peri-urban LGA in Ibadan metro"],
         ["Developable Land", "65%+ (derived savanna soil, excellent for construction)"],
-        ["Ibadan Population (2025 est.)", "4.14 million — 3.49% annual growth (UN World Urbanisation Prospects)"],
+        ["Ibadan Population (2025 est.)", "4.14 million, 3.49% annual growth (UN World Urbanisation Prospects)"],
         ["Oyo State RE Investment (5yr)", "N35 billion documented infrastructure spend"],
     ]
     col_w = [(W - 50 * mm) * r for r in [0.35, 0.65]]
@@ -796,21 +730,19 @@ def make_location_section(styles, title, first_name):
         ("GRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#C8DDB8")),
     ]))
     inner.append(tbl)
-    elems.append(_wrap(inner, CREAM))
-    return elems
+    return [_wrap(inner, CREAM)]
 
 
 def make_plot_pricing(styles, plotsize, title, first_name):
-    elems = []
     inner = []
-    inner.append(Paragraph(f"{title} {first_name}, Here Are the Plot Options and Pricing", styles["section_label"]))
+    inner.append(Paragraph(f"{title} {first_name}, Here Are the Plot Options", styles["section_label"]))
     inner.append(Paragraph("Your Entry Points at Ariya Springs", styles["h2_dark"]))
 
     plot_data = [["PLOT TYPE", "SIZE", "PRICE", "PAYMENT PLAN"]]
     if plotsize in ("all", "starter"):
-        plot_data.append(["Starter", "300 SQM (32ft × 100ft)", "N1,500,000", "Outright or 6-month interest-free (N1M deposit)"])
+        plot_data.append(["Starter", "300 SQM (32ft x 100ft)", "N1,800,000", "Outright or 6-month interest-free (N1M deposit)"])
     if plotsize in ("all", "standard"):
-        plot_data.append(["Standard", "500 SQM (50ft × 100ft)", "N2,500,000", "Outright or 6-month interest-free (N1M deposit)"])
+        plot_data.append(["Standard", "500 SQM (50ft x 100ft)", "N3,000,000", "Outright or 6-month interest-free (N1M deposit)"])
 
     col_w = [(W - 50 * mm) * r for r in [0.18, 0.22, 0.22, 0.38]]
     tbl = Table(plot_data, colWidths=col_w)
@@ -832,7 +764,7 @@ def make_plot_pricing(styles, plotsize, title, first_name):
         ("BOTTOMPADDING", (0, 0), (-1, -1), 9),
         ("LEFTPADDING", (0, 0), (-1, -1), 6),
         ("RIGHTPADDING", (0, 0), (-1, -1), 6),
-        ("GRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#1E2E14")),
+        ("GRID", (0, 0), (-1, -1), 0.3, DARK_GREEN),
     ]))
     inner.append(tbl)
     inner.append(Spacer(1, 10))
@@ -863,27 +795,25 @@ def make_plot_pricing(styles, plotsize, title, first_name):
         ("LINEBETWEEN", (0, 0), (-1, -1), 0.5, FOREST),
     ]))
     inner.append(tbl2)
-    elems.append(_wrap(inner, DARK_GREEN, ORANGE))
-    return elems
+    return [_wrap(inner, DARK_GREEN, ORANGE)]
 
 
 def make_why_it_works(styles, title, first_name):
-    elems = []
     inner = []
     inner.append(Paragraph(f"{title} {first_name}, Here Is the Investment Logic at a Glance", styles["section_label"]))
     inner.append(Paragraph("Five Reasons the Ariya Springs Thesis Holds", styles["h2"]))
 
     reasons = [
         ("01", "Multiple Infrastructure Triggers, Not a Single-Event Bet",
-         "Railway (operational), Airport upgrade (in progress), Omi-Adio Road corridor, Formal land allocation push, Smart City programme. Five independent triggers are compressing simultaneously in one corridor."),
+         "Railway (operational), Omi-Adio Road corridor, Formal land allocation push, Smart City programme, and expanding road development into Ido-Eruwa. Five independent triggers compressing simultaneously in one corridor."),
         ("02", "C of O Title on Entry, Not as a Promise",
-         "Certificate of Occupancy is issued before sale. You are buying a fully documented asset from day one, not waiting for a title to process after payment."),
+         "Certificate of Occupancy is already secured before sale. You are not waiting for documentation to process after payment. You are buying a fully documented asset from day one."),
         ("03", "Largest Documented Discount to a Major Nigerian Metro",
-         "N1.5M for 300 SQM in Ido vs N40M+ in Bodija, N80M+ in Gwarinpa, N200M+ in Lekki. The gap between Ido's price and its fundamentals is the investment thesis."),
+         "N1.8M for 300 SQM in Ido against N40M+ in Bodija, N80M+ in Gwarinpa, N200M+ in Lekki. Ido represents the largest price gap to a Nigerian metro that still carries clear title. That gap is closing."),
         ("04", "Structural Housing Demand, Not Speculative Traffic",
-         "Nigeria's housing deficit exceeds 28 million units. 700,000 new homes needed annually. Ibadan growing at 3.49% per year. Formal C of O estates in Ido are genuinely scarce relative to documented demand."),
+         "Nigeria's housing deficit exceeds 28 million units. Ibadan is growing at 3.49% annually. Formal C of O estates in Ido are genuinely scarce relative to the demand feeding into this corridor."),
         ("05", "Verified Developer, Full Compliance Stack",
-         "CAC-registered (RC: 1866130), Delaware-incorporated, LASRERA-licensed, REDAN-registered, SCUML/EFCC compliant. This is institutional-grade credentialing, not a startup operating on social media trust."),
+         "CAC-registered (RC: 1866130), Delaware-incorporated, LASRERA-licensed, REDAN-registered, SCUML/EFCC compliant. Institutional credentialing, not social media trust."),
     ]
 
     for num, heading, desc in reasons:
@@ -892,7 +822,7 @@ def make_why_it_works(styles, title, first_name):
             [Paragraph(f'<b>{heading}</b>', styles["tbl_label"]),
              Paragraph(desc, styles["tbl_body"])]
         ]]
-        r = Table(row_data, colWidths=[(W - 50 * mm) * r for r in [0.1, 0.9]])
+        r = Table(row_data, colWidths=[(W - 50 * mm) * x for x in [0.1, 0.9]])
         r.setStyle(TableStyle([
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
             ("TOPPADDING", (0, 0), (-1, -1), 6),
@@ -902,22 +832,20 @@ def make_why_it_works(styles, title, first_name):
             ("LINEBELOW", (0, 0), (-1, -1), 0.3, colors.HexColor("#D8E8C0")),
         ]))
         inner.append(r)
-    elems.append(_wrap(inner, CREAM))
-    return elems
+    return [_wrap(inner, CREAM)]
 
 
 def make_corridor_comparison(styles, title, first_name):
-    elems = []
     inner = []
     inner.append(Paragraph(f"{title} {first_name}, Here Is How Comparable Corridors Have Performed", styles["section_label"]))
     inner.append(Paragraph("What Happens When Infrastructure Arrives", styles["h2_dark"]))
 
     data = [
         ["CORRIDOR", "TRIGGER EVENT", "5-YEAR APPRECIATION"],
-        ["Epe, Lagos", "Lekki-Epe Expressway", "400 – 600%"],
-        ["Ibeju-Lekki", "Dangote Refinery + Airport", "500 – 800%"],
-        ["Mowe-Ofada, Ogun", "Lagos Rail + Road Access", "200 – 350%"],
-        ["Ido, Ibadan (Projected)", "Railway + Airport", "250 – 500% (est.)"],
+        ["Epe, Lagos", "Lekki-Epe Expressway", "400 to 600%"],
+        ["Ibeju-Lekki", "Dangote Refinery + Airport", "500 to 800%"],
+        ["Mowe-Ofada, Ogun", "Lagos Rail + Road Access", "200 to 350%"],
+        ["Ido, Ibadan (Projected)", "Railway + Expanding Development", "250 to 500% (est.)"],
     ]
     col_w = [(W - 50 * mm) * r for r in [0.33, 0.34, 0.33]]
     tbl = Table(data, colWidths=col_w)
@@ -937,72 +865,19 @@ def make_corridor_comparison(styles, title, first_name):
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
         ("TOPPADDING", (0, 0), (-1, -1), 8),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
-        ("GRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#1E2E14")),
+        ("GRID", (0, 0), (-1, -1), 0.3, DARK_GREEN),
     ]))
     inner.append(tbl)
-    inner.append(Spacer(1, 6))
-    inner.append(Paragraph(
-        "Indicative projections based on comparable peri-urban corridor performance, adjusted for Ibadan's lower base and documented infrastructure spend. Not guaranteed returns.",
-        styles["small_dark"]
-    ))
-    elems.append(_wrap(inner, DARK_GREEN))
-    return elems
-
-
-def make_risk_table(styles, title, first_name):
-    elems = []
-    inner = []
-    inner.append(Paragraph(f"{title} {first_name}, Here Are the Risks and the Mitigants", styles["section_label"]))
-    inner.append(Paragraph("An Honest Risk Assessment", styles["h2"]))
-
-    risks = [
-        ("Naira Depreciation", "MEDIUM", "Land is a naira asset in a naira economy. Nominal appreciation in infrastructure corridors has historically outpaced exchange rate movement."),
-        ("Liquidity", "MEDIUM", "Ido is less liquid than Lagos prime residential. Resale window 3-12 months. This is a 3-7 year hold. Do not enter if you need capital within 12 months."),
-        ("Infrastructure Delay", "MEDIUM", "Railway is already active. Airport is federal-funded. The appreciation thesis has five independent triggers, not a single-event dependency."),
-        ("Policy / Government", "LOW", "C of O title survives gubernatorial transitions. Railway and airport are federal infrastructure. Land Republic holds full compliance stack."),
-        ("Oversupply", "LOW", "Formal C of O estates in Ido remain genuinely scarce against a 28M-unit national deficit. Supply cannot outrun demand in a 3-7 year window."),
-        ("Title / Documentation", "VERY LOW", "C of O issued before sale. Full documentation package at purchase. REDAN-registered, SCUML-compliant. No documentation gaps."),
-    ]
-    header = [
-        Paragraph("RISK FACTOR", ParagraphStyle("rh", fontName="Helvetica-Bold", fontSize=7, textColor=ORANGE, leading=10)),
-        Paragraph("LEVEL", ParagraphStyle("rh", fontName="Helvetica-Bold", fontSize=7, textColor=ORANGE, leading=10)),
-        Paragraph("MITIGANT", ParagraphStyle("rh", fontName="Helvetica-Bold", fontSize=7, textColor=ORANGE, leading=10)),
-    ]
-    data = [header]
-    for risk, level, mitigant in risks:
-        badge_color = {"MEDIUM": "#3D5A2E", "LOW": "#D4651A", "VERY LOW": "#5A7A40"}.get(level, "#333")
-        data.append([
-            Paragraph(f"<b>{risk}</b>", styles["risk_body"]),
-            Paragraph(f'<font color="{badge_color}"><b>{level}</b></font>', styles["risk_body"]),
-            Paragraph(mitigant, styles["risk_body"]),
-        ])
-    col_w = [(W - 50 * mm) * r for r in [0.25, 0.12, 0.63]]
-    tbl = Table(data, colWidths=col_w)
-    tbl.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, 0), DARK_GREEN),
-        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [CREAM, WHITE]),
-        ("ALIGN", (1, 0), (1, -1), "CENTER"),
-        ("VALIGN", (0, 0), (-1, -1), "TOP"),
-        ("TOPPADDING", (0, 0), (-1, -1), 7),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 7),
-        ("LEFTPADDING", (0, 0), (-1, -1), 6),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 6),
-        ("GRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#C8DDB8")),
-    ]))
-    inner.append(tbl)
-    elems.append(_wrap(inner, WHITE))
-    return elems
+    return [_wrap(inner, DARK_GREEN)]
 
 
 def make_cta(styles, agent_name, agent_phone, agent_email, property_url, agent_social, agent_tagline, title, first_name):
-    elems = []
     inner = []
     inner.append(Paragraph(f"{title} {first_name}, Here Is the Next Step", styles["section_label"]))
-    inner.append(Paragraph("The Window Is Open. The Infrastructure Is Already Moving.", styles["cta_h"]))
+    inner.append(Paragraph("Ariya Means Celebration. The Best Celebrations Are Planned.", styles["cta_h"]))
     inner.append(Paragraph(
-        "Ariya means celebration. The best celebrations are planned in advance. Entry pricing at this level "
-        "in a documented infrastructure corridor will not hold indefinitely. Allocation is limited. Reach out directly "
-        "to reserve your plot, confirm documentation, or schedule a site inspection.",
+        "Entry pricing at this level in a documented infrastructure corridor will not hold indefinitely. "
+        "Allocation is limited. Reach out to your consultant to reserve your plot or schedule a site inspection.",
         styles["cta_body"]
     ))
     inner.append(Spacer(1, 10))
@@ -1054,24 +929,22 @@ def make_cta(styles, agent_name, agent_phone, agent_email, property_url, agent_s
         + (f"  |  {agent_tagline}" if agent_tagline else ""),
         styles["sig"]
     ))
-
-    elems.append(_wrap(inner, FOREST, ORANGE))
-    return elems
+    return [_wrap(inner, FOREST, ORANGE)]
 
 
 def build_pdf(form):
-    title        = form.get("title", "Mr.")
-    first_name   = form.get("first_name", "Valued Investor")
-    occupation   = form.get("occupation", "Professional")
-    goal         = form.get("goal", "invest")
-    profile      = form.get("profile", "nigeria")
-    plotsize     = form.get("plotsize", "all")
-    agent_name   = form.get("agent_name", "Israel Toluwalope OLALEYE")
-    agent_phone  = form.get("agent_phone", "+2349033499271")
-    agent_email  = form.get("agent_email", "")
-    property_url = form.get("property_url", "www.landrepublic.co/properties/ariya-springs")
-    agent_social = form.get("agent_social", "")
-    agent_tagline= form.get("agent_tagline", "")
+    title         = form.get("title", "Mr.")
+    first_name    = form.get("first_name", "Valued Investor")
+    occupation    = form.get("occupation", "Professional")
+    goal          = form.get("goal", "invest")
+    profile       = form.get("profile", "nigeria")
+    plotsize      = form.get("plotsize", "all")
+    agent_name    = form.get("agent_name", "Israel Toluwalope OLALEYE")
+    agent_phone   = form.get("agent_phone", "+2349033499271")
+    agent_email   = form.get("agent_email", "")
+    property_url  = form.get("property_url", "www.landrepublic.co/properties/ariya-springs")
+    agent_social  = form.get("agent_social", "")
+    agent_tagline = form.get("agent_tagline", "")
 
     goal_label = GOAL_LABELS.get(goal, "Grow Capital Through Land Investment")
 
@@ -1085,7 +958,6 @@ def build_pdf(form):
 
     styles = build_styles()
     story  = []
-
     story += make_hero(styles, title, first_name, occupation, goal_label)
     story += make_stats_bar(styles)
     story += make_investment_brief(styles, title, first_name, goal, goal_label, profile)
@@ -1094,7 +966,6 @@ def build_pdf(form):
     story += make_plot_pricing(styles, plotsize, title, first_name)
     story += make_why_it_works(styles, title, first_name)
     story += make_corridor_comparison(styles, title, first_name)
-    story += make_risk_table(styles, title, first_name)
     story += make_cta(styles, agent_name, agent_phone, agent_email, property_url, agent_social, agent_tagline, title, first_name)
 
     doc.build(story)
@@ -1102,7 +973,7 @@ def build_pdf(form):
     return buf
 
 
-# ── ROUTES ─────────────────────────────────────────────────────────────────────
+# ---- ROUTES ------------------------------------------------------------------
 
 @app.route("/", methods=["GET"])
 def index():
@@ -1118,25 +989,25 @@ def index():
 @app.route("/generate", methods=["POST"])
 def generate():
     from datetime import datetime
-    form        = request.form
-    action      = form.get("action", "pdf")
-    title       = form.get("title", "Mr.")
-    first_name  = form.get("first_name", "Valued Investor")
-    occupation  = form.get("occupation", "Professional")
-    goal        = form.get("goal", "invest")
-    profile     = form.get("profile", "nigeria")
-    plotsize    = form.get("plotsize", "all")
-    agent_name  = form.get("agent_name", "Israel Toluwalope OLALEYE")
-    agent_phone = form.get("agent_phone", "+2349033499271")
-    agent_email = form.get("agent_email", "")
-    property_url= form.get("property_url", "")
-    agent_social= form.get("agent_social", "")
-    agent_tagline= form.get("agent_tagline", "")
+    form          = request.form
+    action        = form.get("action", "pdf")
+    title         = form.get("title", "Mr.")
+    first_name    = form.get("first_name", "Valued Investor")
+    occupation    = form.get("occupation", "Professional")
+    goal          = form.get("goal", "invest")
+    profile       = form.get("profile", "nigeria")
+    plotsize      = form.get("plotsize", "all")
+    agent_name    = form.get("agent_name", "Israel Toluwalope OLALEYE")
+    agent_phone   = form.get("agent_phone", "+2349033499271")
+    agent_email   = form.get("agent_email", "")
+    property_url  = form.get("property_url", "")
+    agent_social  = form.get("agent_social", "")
+    agent_tagline = form.get("agent_tagline", "")
 
-    goal_label   = GOAL_LABELS.get(goal, "Grow Capital Through Land Investment")
-    full_title   = f"{title} {first_name}"
-    hero_sub     = (
-        f"Ariya Springs, Ido, Ibadan is for someone like you — a {occupation} "
+    goal_label    = GOAL_LABELS.get(goal, "Grow Capital Through Land Investment")
+    full_title    = f"{title} {first_name}"
+    hero_sub      = (
+        f"Ariya Springs, Ido, Ibadan, is for someone like you, a {occupation} "
         f"whose primary focus is to {goal_label.lower()}."
     )
     show_starter  = plotsize in ("all", "starter")
